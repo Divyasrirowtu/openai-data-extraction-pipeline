@@ -1,0 +1,7 @@
+openai
+python-dotenv
+pandas
+sqlalchemy
+psycopg2-binary
+pydantic
+pytest
