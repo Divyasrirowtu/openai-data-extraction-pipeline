@@ -1,5 +1,6 @@
 
 from app.config.settings import settings
+from app.database import check_database_connection
 
 
 def main():
@@ -8,7 +9,7 @@ def main():
     print("       OPENAI DATA EXTRACTION PIPELINE")
     print("=" * 55)
 
-    print("\nPROJECT CONFIGURATION")
+    print("\nAPPLICATION CONFIGURATION")
     print("-" * 55)
 
     print(f"Environment : {settings.APP_ENV}")
@@ -22,14 +23,15 @@ def main():
     print(f"Port        : {settings.DB_PORT}")
     print(f"Username    : {settings.DB_USER}")
 
-    if settings.OPENAI_API_KEY:
-        print("\nOpenAI API Key: Configured")
+    print("\nDATABASE CONNECTION TEST")
+    print("-" * 55)
+
+    if check_database_connection():
+        print("PostgreSQL Connection: SUCCESS")
     else:
-        print("\nOpenAI API Key: Not configured yet")
+        print("PostgreSQL Connection: FAILED")
 
-    print("\nProject setup completed successfully!")
-
-    print("Ready for database schema implementation.")
+    print("\nStep 2 database verification finished.")
 
 
 if __name__ == "__main__":
