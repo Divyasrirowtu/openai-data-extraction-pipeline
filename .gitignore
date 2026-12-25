@@ -1,30 +1,16 @@
-
-# Environment variables
-.env
-.env.*
-
-# Keep example configuration
-!.env.example
-
-# Python cache
-__pycache__/
-*.pyc
-
-# Virtual environments
 .venv/
 venv/
-
-# Logs
-*.log
-
-# Testing
+__pycache__/
+*.pyc
 .pytest_cache/
-.coverage
-htmlcov/
-
-# VS Code
-.vscode/
-
-# OS files
-.DS_Store
-Thumbs.db
+.env
+.env.*
+!.env.example
+logs/*
+!logs/.gitkeep
+data/*
+!data/.gitkeep
+!data/raw/
+!data/processed/
+data/raw/*
+data/processed/*
